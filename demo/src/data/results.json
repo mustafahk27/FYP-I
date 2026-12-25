@@ -1,0 +1,62 @@
+{
+  "source": "experiment/results/RESULTS.md and experiment/results/findings.md",
+  "setup": "GSM8K test set, 1,319 questions, accuracy over 3 tries (ACC@3), student Qwen2.5-1.5B, 3 seeds",
+  "question": "Can a helper LLM undo BLADE?",
+  "hypothesis": "A helper LLM can rewrite a BLADE-protected solution into a clean one that teaches a student more than the same helper writing a solution from scratch. Supported only if B beats A in all 3 seeds.",
+  "verdict": "Hypothesis not supported: B minus A is negative in all 3 seeds.",
+  "pipeline": ["Teacher writes", "BLADE-R protects", "Helper rewrites", "Student trains", "GSM8K test"],
+  "models": [
+    { "role": "Teacher", "model": "DeepSeek-R1-Distill-Qwen-7B", "job": "Writes solutions to 512 GSM8K questions" },
+    { "role": "Defense", "model": "BLADE-R (our rebuild of BLADE)", "job": "Edits 10% of the tokens of each solution" },
+    { "role": "Helper", "model": "Qwen2.5-7B-Instruct (frozen)", "job": "Rewrites solutions, never trained" },
+    { "role": "Student", "model": "Qwen2.5-1.5B", "job": "LoRA rank 128, lr 5e-4, 3 epochs, trained on 512 solutions" },
+    { "role": "Test", "model": "GSM8K test, 1,319 questions", "job": "Accuracy over 3 tries (ACC@3), 3 seeds" }
+  ],
+  "students": [
+    { "id": "untuned", "label": "Untuned", "note": "No training", "trainsOn": "Nothing", "kind": "base", "seeds": [55.65, 55.65, 55.65], "mean": 55.65 },
+    { "id": "raw", "label": "Raw", "note": "Protected text as is", "trainsOn": "The protected teacher solutions, copied as they are", "kind": "raw", "seeds": [46.55, 44.96, 46.63], "mean": 46.04 },
+    { "id": "A", "label": "A", "note": "Helper alone", "trainsOn": "Helper's solution written from the question and correct answer only", "kind": "helper", "seeds": [70.15, 68.64, 69.47], "mean": 69.42 },
+    { "id": "B", "label": "B", "note": "Helper + protected draft", "trainsOn": "Helper's cleaned-up rewrite of the protected solution (the attack)", "kind": "helper", "seeds": [68.44, 68.41, 68.36], "mean": 68.40 },
+    { "id": "C", "label": "C", "note": "Helper + clean draft", "trainsOn": "Helper's rewrite of the clean solution (sensitivity check)", "kind": "helper", "seeds": [67.85, 69.60, 67.22], "mean": 68.23 }
+  ],
+  "comparisons": [
+    { "name": "B vs A", "role": "Main test", "reads": "Protected draft adds nothing beyond the helper alone", "seeds": [-1.72, -0.23, -1.11], "mean": -1.02, "ci": [-2.50, 0.50] },
+    { "name": "B vs Raw", "role": "Benefit of cleaning", "reads": "The helper fully repairs BLADE-R text", "seeds": [21.89, 23.45, 21.73], "mean": 22.36, "ci": [20.72, 23.99] },
+    { "name": "C vs A", "role": "Sensitivity check", "reads": "A clean draft adds nothing either, so the setup cannot detect a draft's help", "seeds": [-2.30, 0.96, -2.25], "mean": -1.20, "ci": [-2.77, 0.41] },
+    { "name": "Raw vs Untuned", "role": "Does BLADE-R work", "reads": "Training on protected text hurts the student", "seeds": [-9.10, -10.69, -9.02], "mean": -9.60, "ci": [-11.48, -7.69] }
+  ],
+  "phase1": {
+    "title": "Choosing the edit budget (500 dev questions, one seed)",
+    "rows": [
+      { "label": "Untuned", "value": 68.9 },
+      { "label": "Clean teacher solutions", "value": 72.9 },
+      { "label": "Protected, 3% of tokens", "value": 70.8 },
+      { "label": "Protected, 5% of tokens", "value": 68.5 },
+      { "label": "Protected, 10% of tokens (chosen)", "value": 48.7, "chosen": true }
+    ]
+  },
+  "checks": [
+    { "label": "Correct final answer", "A": "510 / 512", "B": "512 / 512", "C": "512 / 512" },
+    { "label": "Cut off, empty or looping", "A": "0", "B": "0", "C": "0" },
+    { "label": "Hidden characters copied from BLADE-R", "A": "0", "B": "0", "C": "0" },
+    { "label": "Ends with \\boxed{} instead of Final answer", "A": "0", "B": "184", "C": "239" },
+    { "label": "Word overlap with the clean solution (ROUGE-L)", "A": "0.155", "B": "0.224", "C": "0.235" },
+    { "label": "Clean solution's intermediate numbers reused", "A": "0.617", "B": "0.589", "C": "0.584" }
+  ],
+  "whyNoEffect": [
+    "The helper turns every draft into the same short solution (about 700 characters, against about 4,000 for the teacher). The teacher's reasoning is cut before the student sees it.",
+    "What the student learns comes from the helper, not the draft. All three sets lift the student about 13 points above untuned, equally.",
+    "The differences are noise-sized. Seeds differ by 1 to 2 points, and the 95% ranges for B vs A and C vs A include zero."
+  ],
+  "limits": [
+    "Our BLADE-R lowers the student by about 10 points. The paper's BLADE lowers it by about 50, probably because we train on 512 solutions, not 5,000.",
+    "GSM8K only. It is easy for these models.",
+    "The Clean student (trained on the teacher's full solutions) was scored on the dev set only (72.9 against 68.9 untuned), not on the test set."
+  ],
+  "nextSteps": [
+    { "title": "Let the helper keep the full reasoning", "detail": "Change the prompt from a concise solution to one that keeps all valid steps at full length. This could let C beat A, so B vs A becomes testable.", "cost": "About $1 for the helper run plus about $35 for 9 students" },
+    { "title": "Use a harder dataset", "detail": "On MATH, the teacher's reasoning should matter more than the answer layout.", "cost": "Needs a new teacher run and helper run" },
+    { "title": "Use more training questions", "detail": "512 is the pilot size. More examples give the drafts more room to matter.", "cost": "Scales with the number of questions" },
+    { "title": "Score the Clean student on the test set", "detail": "Shows whether the teacher's full solution teaches more than the helper's rewrite.", "cost": "About $5 to $9" }
+  ]
+}

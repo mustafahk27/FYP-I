@@ -49,4 +49,4 @@ Numbers to quote (mean of 3 seeds, GSM8K test, ACC@3): untuned 55.65, Raw 46.04,
 
 ## Demo
 
-`demo/` holds a localhost dashboard of the results. It reads numbers from `demo/data/results.json`, which is copied from `experiment/results/RESULTS.md`. If the results change, update that file.
+`demo/` holds a Vite, React and TypeScript dashboard of the results (`npm install`, then `npm run dev`). It reads numbers from `demo/src/data/results.json`, which is copied from `experiment/results/RESULTS.md` and `findings.md`. If the results change, update that file. Run `npm run build` to typecheck before committing.

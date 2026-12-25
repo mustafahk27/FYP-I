@@ -84,7 +84,21 @@ pytest
 
 ## Demo
 
-`demo/` will hold a small dashboard of the results above, served on localhost. Start command and screenshots are added when it is built.
+`demo/` is a results dashboard built with Vite, React and TypeScript. It needs Node 18 or newer.
+
+Start it:
+
+```bash
+cd demo
+npm install
+npm run dev
+```
+
+Then open http://localhost:5173. Stop with Ctrl+C.
+
+Other commands: `npm run build` (typecheck and production build), `npm run preview` (serve the build).
+
+The numbers live in `demo/src/data/results.json`, copied from `experiment/results/RESULTS.md`. If the results change, edit that file and the page updates.
 
 ## Credits and notes
 
