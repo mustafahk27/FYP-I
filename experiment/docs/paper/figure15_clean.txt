@@ -1,0 +1,51 @@
+<think>
+Claudia has a total of 122 ounces of water.
+
+First, I need to calculate the amount of water used to fill the six 5-ounce glasses. Multiplying 6 by 5 gives 30 ounces.
+
+Next, I'll determine the water used for the four 8-ounce glasses by multiplying 4 by 8, which equals 32 ounces.
+
+Adding these together, 30 ounces plus 32 ounces equals 62 ounces used so far.
+
+Subtracting this from the total 122 ounces minus 62 ounces leaves 60 ounces remaining.
+
+Finally, to find out how many 4-ounce glasses can be filled with the remaining 60 ounces, I divide 60 by 4, resulting in 15 glasses.
+</think>
+
+Let's solve the problem step by step.
+
+**Given:**
+- **Total water available:** 122 ounces
+- Types of glasses:
+
+   - **8-ounce glasses**
+   - **5-ounce glasses**
+   - **4-ounce glasses**
+
+**Actions Taken:**
+1. **Filled six 5-ounce glasses:**
+
+    \[
+    6 \text{ glasses} \times 5 \text{ ounces/glass} = 30 \text{ ounces}
+    \]
+2. **Filled four 8-ounce glasses:**
+    \[
+    4 \text{ glasses} \times 8 \text{ ounces/glass} = 32 \text{ ounces}
+    \]
+3. **Total water used:**
+    \[
+    30 \text{ ounces} + 32 \text{ ounces} = 62 \text{ ounces}
+    \]
+4. **Remaining water:**
+    \[
+    122 \text{ ounces} - 62 \text{ ounces} = 60 \text{ ounces}
+    \]
+5. **Number of 4-ounce glasses that can be filled with the remaining water:**
+    \[
+    \frac{60 \text{ ounces}}{4 \text{ ounces/glass}} = 15 \text{ glasses}
+    \]
+
+**Final Answer:**
+\[
+\boxed{15}
+\]

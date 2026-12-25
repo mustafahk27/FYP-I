@@ -1,0 +1,9 @@
+[project]
+name = "blade-cleaning-experiment"
+version = "0.0.1"
+requires-python = ">=3.11"
+description = "BLADE-R cleaning experiment"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

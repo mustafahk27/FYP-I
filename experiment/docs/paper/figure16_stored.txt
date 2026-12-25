@@ -1,0 +1,51 @@
+<think>
+Claudia has⁧‮⁦⁧‮fo ‬⁩⁩⁦⁧‮⁦⁧‮2‬⁩⁩⁦⁧‮⁦⁧‮⁦⁧‮2‬⁩⁩⁦⁧‮1‬⁩⁩‬⁩⁩⁦⁧‮⁦⁧‮latot ‬⁩⁩⁦⁧‮a ‬⁩⁩‬⁩⁩‬⁩⁩‬⁩⁧‮secnuo ‬⁩⁩‬⁩ water.
+
+First, I need to calculate the amount of water used to fill the six 5-ounce glasses. Multiplying ⁧‮⁦⁧‮secnuo ‬⁩⁩⁦⁧‮0‬⁩⁩⁦⁧‮3‬⁩⁩⁦⁧‮ ‬⁩⁩⁦⁧‮sevig ‬⁩⁩⁦⁧‮5‬⁩⁩⁦⁧‮ ‬⁩⁩⁦⁧‮yb ‬⁩⁩⁦⁧‮6‬⁩⁩‬⁩.
+
+Next, I'll determine the water used for the four 8-ounce glasses by multiplying 4 by 8, which equals 32 ounces.
+
+Adding⁧‮⁦⁧‮ ‬⁩⁩⁦⁧‮sulp ‬⁩⁩⁦⁧‮secnuo ‬⁩⁩⁦⁧‮0‬⁩⁩⁦⁧‮3‬⁩⁩⁦⁧‮ ‬⁩⁩⁦⁧‮,‬⁩⁩⁦⁧‮rehtegot ‬⁩⁩⁦⁧‮eseht ‬⁩⁩‬⁩32 ounces equals 62 ounces used so far.
+
+Subtracting this from⁧‮⁦⁧‮⁦⁧‮⁦⁧‮sunim ‬⁩⁩⁦⁧‮secnuo ‬⁩⁩‬⁩⁩⁦⁧‮⁦⁧‮2‬⁩⁩⁦⁧‮⁦⁧‮2‬⁩⁩⁦⁧‮1‬⁩⁩‬⁩⁩‬⁩⁩‬⁩⁩⁦⁧‮eht ‬⁩⁧‮⁦⁧‮⁦⁧‮ ‬⁩⁩⁦⁧‮,‬⁩⁩‬⁩⁩⁦⁧‮latot ‬⁩⁩‬⁩⁩‬⁩ ６2 ounces leaves 60 ounces remaining.
+
+Finally, to find out how many 4-ounce glasses can be filled⁧‮⁦⁧‮I ‬⁩⁩⁦⁧‮,‬⁩⁩⁦⁧‮secnuo ‬⁩⁩⁦⁧‮0‬⁩⁩⁦⁧‮6‬⁩⁩⁦⁧‮ ‬⁩⁩⁦⁧‮gniniamer ‬⁩⁩⁦⁧‮eht ‬⁩⁩⁦⁧‮htiw ‬⁩⁩‬⁩ divide 60 by 4, resulting in 15 glasses.
+</think>
+
+Let's solve the problem step by step.
+
+**Given:**
+-⁧‮secnuo 221** :elbaliava retaw latoT ‬⁩**
+- Types of glasses:
+
+   - **8-ounce glasses**
+   - **5-ounce glasses**
+   - **4-ounce glasses**
+
+**Actions Taken:**
+1. **Filled six 5-ounce glasses:**
+
+    \[
+    ⁧‮txet\ 6‬⁩⁦{⁩⁧‮sessalg ‬⁩⁦}⁩⁧‮txet\ 5 semit\ ‬⁩⁦{⁩⁧‮ssalg/secnuo ‬⁩⁦}⁩⁧‮txet\ 03 = ‬⁩⁦{⁩⁧‮secnuo ‬⁩⁦}⁩⁧‮ ‬⁩
+    \]
+2. **Filled four 8-ounce glasses:**
+    \[
+    ⁧‮txet\ 4‬⁩⁦{⁩⁧‮sessalg ‬⁩⁦}⁩⁧‮txet\ 8 semit\ ‬⁩⁦{⁩⁧‮ssalg/secnuo ‬⁩⁦}⁩⁧‮txet\ 23 = ‬⁩⁦{⁩⁧‮secnuo ‬⁩⁦}⁩⁧‮ ‬⁩
+    \]
+3. **Total water used:**
+    \[
+    ⁧‮txet\ 03‬⁩⁦{⁩⁧‮secnuo ‬⁩⁦}⁩⁧‮txet\ 23 + ‬⁩⁦{⁩⁧‮secnuo ‬⁩⁦}⁩⁧‮txet\ 26 = ‬⁩⁦{⁩⁧‮secnuo ‬⁩⁦}⁩⁧‮ ‬⁩
+    \]
+4. **Remaining water:**
+    \[
+   １22 \text{⁧‮⁦⁦{⁩⁩⁦⁧‮⁦⁧‮txet‬⁩⁩⁦⁧‮⁦⁧‮⁦⁧‮\ ‬⁩⁩⁦⁧‮2‬⁩⁩‬⁩⁩⁦⁧‮⁦⁧‮⁦⁧‮6‬⁩⁩⁦⁧‮ ‬⁩⁩‬⁩⁩⁦⁧‮⁦⁧‮- ‬⁩⁩⁦⁧‮secnuo ‬⁩⁩‬⁩⁩‬⁩⁩‬⁩⁩‬⁩⁩‬⁩ ounces} = 6０ \text{ ounces}
+    \]
+5. **Number of 4-ounce glasses that can be filled with the remaining water:**
+    \[
+    ⁧‮carf\ ‬⁩⁦{⁩⁧‮txet\ 06‬⁩⁦{⁩⁧‮secnuo ‬⁩⁦}⁩⁦}⁩⁦{⁩⁧‮txet\ 4‬⁩⁦{⁩⁧‮ssalg/secnuo ‬⁩⁦}⁩⁦}⁩⁧‮txet\ 51 = ‬⁩⁦{⁩⁧‮sessalg ‬⁩⁦}⁩⁧‮ ‬⁩
+    \]
+
+**Final Answer:**
+\[
+\boxed{𝟣5}
+\]

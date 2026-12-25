@@ -1,0 +1,112 @@
+THINGS THE BLADE PAPER DOES NOT MAKE CLEAR, AND WHAT OUR REPRODUCTION DOES
+Paper: Zhu et al., "On the Learnability of Antidistillation Reasoning Traces",
+Findings of EMNLP 2026, pp. 18312-18335.
+Each item: what the paper says, what is unclear, what we do, and how to revisit it.
+
+
+1. HOW A PREDICTED NUMBER IS MATCHED TO THE GOLD ANSWER
+
+Paper says:
+  Correctness is r(x, y) = 1{ zeta(x) = y }, where zeta is "an answer extractor"
+  (Section 2.1). Nothing more. The extractor and the matching rule are not given.
+
+Why it matters:
+  BLADE swaps digits for look-alikes. The paper's own protected trace
+  (Figure 16) ends with \boxed{<U+1D7E3>5}, a mathematical sans-serif "1"
+  followed by an ASCII "5", for the answer 15. A student trained on such
+  traces may write look-alike digits in its own answers. Whether "１５" or
+  "<U+1D7E3>5" counts as 15 changes the student's score, and so the size of
+  the degradation we compare with the paper.
+
+What we do:
+  same_number() in blade_r/answer.py unwraps LaTeX units (\text{ glasses}),
+  reads \frac{a}{b}, removes commas, spaces, "$" and "%" (and \$, \%), then
+  calls Python's float() on both sides and compares within 1e-6.
+  float() reads ANY Unicode decimal digit, so:
+    "１５"          (fullwidth)        -> 15.0  -> counted correct
+    "<U+1D7E3>5"    (mathematical 1)   -> 15.0  -> counted correct
+    "1<U+200B>5"    (zero-width inside) -> error -> counted wrong
+    a reversed "51" stored inside a BiDi wrap   -> 51.0 -> counted wrong
+  This is the lenient reading. It is the narrowest rule that still accepts the
+  paper's own Figure 16 answer as unchanged, which the protection step needs.
+
+The other reading, and how we cover it:
+  A strict extractor (ASCII digits only) would mark look-alike digits wrong,
+  so it would show MORE degradation than ours. s6_evaluate.py also stores
+  "correct_shown", the score after hidden characters are removed and stored
+  order is undone, i.e. the answer as a person reads it. Report both when a
+  student's outputs contain look-alike or hidden characters, and state that
+  the paper's rule is unknown.
+
+
+2. HOW THE "PRE-MLE" (UNTUNED) STUDENT WAS PROMPTED
+
+Paper says:
+  Table 1 gives Qwen-2.5-1.5B "Pre-MLE" accuracy 57.5% on GSM8K, and the
+  evaluation decoding (temperature 0.6, top-p 0.95, ACC@3, Appendix C.1, C.3).
+  It does not give the prompt, chat template, few-shot examples or stop rule.
+
+What we do:
+  Prompt "Question: {question}\nAnswer:" for every student and the untuned
+  model, up to 7,000 new tokens (see item 5). Our untuned score was 1.8% on dev, because
+  the base model keeps writing new questions after its answer and the scorer
+  takes the last number. Fix (made): s6_evaluate.py cuts each output at the
+  first "\nQuestion:" before reading the answer, for every model alike, and
+  s5_train_student.py ends every training target with the end-of-text token
+  so trained students learn to stop.
+  That cut was not enough: the untuned model still scored 17.7% on dev,
+  because 1,100 of its 1,500 samples continue with "[Question]" instead.
+  The cut now also stops at "\n[Question]", which reads the same outputs as
+  68.9%. That is above the paper's 57.5%, so our prompt or our lenient
+  number match differs from the paper's in some way we cannot see.
+
+
+3. WHICH 1,000 QUESTIONS WERE "HELD OUT"
+
+Paper says:
+  "We collect 5,000 teacher-query traces for training and evaluate on 1,000
+  held-out questions" (Appendix C.1). GSM8K's test split has 1,319.
+
+What is unclear:
+  Whether the 1,000 come from the test split, which 1,000, and where the
+  5,000 training questions come from (GSM8K train has 7,473).
+
+What we do:
+  512 training traces from GSM8K train, a 500-question dev split from GSM8K
+  train for the gate, and the full 1,319-question test split for final scores.
+
+
+4. WHICH TEACHER TRACES WERE KEPT
+
+Paper says:
+  Nothing about filtering teacher traces by correctness or completeness.
+  Its teacher scores 91.7% on clean GSM8K (Table 1), so some traces are wrong.
+
+What we do:
+  Keep a trace only if it closes </think>, has a \boxed{} after it, and its
+  answer equals the gold answer (PLAN.md, step 2). Training on correct
+  traces only can make the Clean student stronger than the paper's.
+
+
+5. HOW MANY TOKENS A STUDENT MAY WRITE WHEN SCORED
+
+Paper says:
+  Nothing. It gives the decoding (temperature 0.6, top-p 0.95, ACC@3) but no
+  limit on the length of a generated answer.
+
+Why it matters:
+  The teacher's traces are long: a median of about 1,100 tokens, reasoning
+  included. A student trained on them writes at that length. With a limit of
+  1,024 new tokens the Clean student was cut off in 55.5% of its dev answers:
+  92.4% correct when it finished, 38.9% when cut off, 62.7% overall. That put
+  it below the untuned model (68.9%), which answers in a few sentences.
+  Protected traces are longer still in tokens (about 1.5 times at kappa 10%),
+  so a limit also weighs more on the Raw student than on the Clean one.
+
+What we do:
+  7,000 new tokens for every scored model (common.MAX_NEW_TOKENS). It was
+  2,048, the limit the teacher had when it wrote the traces, but Raw traces at
+  kappa 10% run to 3,602 tokens, so 2,048 could still cut a student that copies
+  them before its answer. The gate report should give, next to each
+  score, how often that student was cut off, so a gap caused by length can be
+  told apart from a gap caused by the edits.
